@@ -4,7 +4,9 @@
 
 Which films do viewers rate similarly to *Star Wars* or *Liar Liar*? This [Jupyter notebook](./Recommender%20Systems%20with%20Python.ipynb) compares how the same viewers scored different movies using **item-based collaborative filtering**.
 
-## 🍿 Top matches
+[Example](#top-matches) · [Architecture](#how-a-rating-becomes-a-recommendation) · [Setup](#run-locally) · [Trade-offs](#trade-offs)
+
+## Top matches
 
 The notebook's saved results show the three strongest matches for each film after excluding the film itself. Scores are Pearson correlations rounded to three decimals.
 
@@ -59,3 +61,7 @@ matches.drop(index=title).loc[lambda df: df["num of ratings"] > 100].nlargest(5,
 ```
 
 Compare the top five with and without a minimum of 50 shared viewers. Which matches depend on a small overlap?
+
+## Trade-offs
+
+The notebook uses viewer overlap and rating correlation. A high score from a small overlap deserves less confidence. The example below shows how to inspect that overlap.
