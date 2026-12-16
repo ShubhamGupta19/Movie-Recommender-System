@@ -6,6 +6,10 @@ Which films do viewers rate similarly to *Star Wars* or *Liar Liar*? This [Jupyt
 
 [Example](#top-matches) · [Architecture](#how-a-rating-becomes-a-recommendation) · [Setup](#run-locally) · [Trade-offs](#trade-offs)
 
+## Tech stack flow
+
+![MovieLens files to pandas to Pearson correlation to Jupyter](docs/tech-stack-flow.svg)
+
 ## Top matches
 
 The notebook's saved results show the three strongest matches for each film after excluding the film itself. Scores are Pearson correlations rounded to three decimals.
