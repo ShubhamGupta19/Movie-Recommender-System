@@ -6,10 +6,6 @@ Which films do viewers rate similarly to *Star Wars* or *Liar Liar*? This [Jupyt
 
 [Example](#top-matches) · [Architecture](#how-a-rating-becomes-a-recommendation) · [Setup](#run-locally) · [Trade-offs](#trade-offs)
 
-## Tech stack flow
-
-![MovieLens files to pandas to Pearson correlation to Jupyter](docs/tech-stack-flow.svg)
-
 ## Top matches
 
 The notebook's saved results show the three strongest matches for each film after excluding the film itself. Scores are Pearson correlations rounded to three decimals.
@@ -20,7 +16,9 @@ The notebook's saved results show the three strongest matches for each film afte
 | 2 | Return of the Jedi | 0.673 | The Mask | 0.485 |
 | 3 | Raiders of the Lost Ark | 0.536 | Down Periscope | 0.473 |
 
-## How a rating becomes a recommendation
+## System architecture
+
+### How a rating becomes a recommendation
 
 ```mermaid
 flowchart TD
@@ -36,6 +34,14 @@ flowchart TD
 ```
 
 **Why filter by popularity?** A few shared ratings can produce a perfect correlation by chance. The notebook plots the distribution of rating counts and uses a cutoff of 100. That cutoff applies to each title's total ratings. Two popular films can still have very few reviewers in common.
+
+## Tech stack flow
+
+![MovieLens files to pandas to Pearson correlation to Jupyter](docs/tech-stack-flow.svg)
+
+## Validation
+
+Check shared viewer counts alongside Pearson correlation. A title can have many ratings overall while sharing few viewers with the selected title.
 
 ## Run locally
 
